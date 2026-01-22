@@ -46,7 +46,7 @@ class PubSub {
 
   // Publish an event
   publish(eventName, data) {
-    console.log(`📢 Publishing "${eventName}":`, data);
+    console.log(`Publishing "${eventName}":`, data);
     
     // 1. Notify exact match subscribers
     const exactSubscribers = this.subscribers.get(eventName);
@@ -95,4 +95,8 @@ class PubSub {
 }
 
 // Export singleton instance
-export default new PubSub();
+const pubSubInstance = new PubSub();
+
+// Export both the class and the singleton instance
+export { PubSub };  // Named export for the class
+export default pubSubInstance;  

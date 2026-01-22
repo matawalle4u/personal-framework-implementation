@@ -1,14 +1,15 @@
-import {PubSub} from './pubsub.js';
+import { PubSub } from './pubsub.js';
+const myPubSub = new PubSub();
 
 // Subscribe to an event
-const unsubscribe = PubSub.subscribe('user.created', (userData) => {
+const unsubscribe = myPubSub.subscribe('user.created', (userData) => {
   console.log('User created event received:', userData);
   // Send welcome email
-  sendWelcomeEmail(userData.email);
+  
 });
 
 // Publish an event
-PubSub.publish('user.created', {
+myPubSub.publish('user.created', {
   id: 'user_123',
   name: 'John Doe',
   email: 'john@example.com',
