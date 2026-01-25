@@ -21,5 +21,3 @@ myPubSub.subscribe('user.created', (data) => {
 myPubSub.subscribe('user.updated', (data) => {
   console.log('User updated event received:', data);
 });
-
-// Output: User created event received: {id: 'user_123', ...}
